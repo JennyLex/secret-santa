@@ -5,11 +5,12 @@ const DEMO=qs.has('demo')||!C.supabaseUrl;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEFAULT_RULES=[
- 'Играют сотрудники Appstero, которые живут в Варшаве или приезжают в Варшаву. Подарки вручаем лично на общей встрече.',
- 'Уезжаешь на праздники? Участвуй всё равно: передай подарок организатору заранее, а свой заберёшь, когда вернёшься.',
+ 'Играют сотрудники Appstero, которые живут в Варшаве или приезжают в Варшаву.',
+ 'Подарки приносим на общую встречу и тайком кладём под ёлку. На подарке пишем только имя получателя — кто даритель, остаётся секретом.',
+ 'Уезжаешь на праздники? Участвуй всё равно: незаметно передай подарок организатору заранее, а свой заберёшь, когда вернёшься.',
  'Записаться можно до дедлайна включительно. После него список закрывается, и организатор проводит жеребьёвку.',
  'Каждый дарит одному человеку и получает подарок от одного. Самому себе выпасть нельзя.',
- 'Кому ты даришь — секрет до самого вручения.',
+ 'Кому ты даришь — секрет. Даже после праздника признаваться не обязательно.',
  'Укладываемся в бюджет: важнее внимание, чем цена.',
  'Подписываем подарок именем получателя, а не своим.'
 ];
@@ -135,8 +136,8 @@ const formFields=(m)=>{const v=m||{};return ''+
  '<label>Что точно не дарить<small>Аллергии, «уже есть», табу</small><input id="jAvoid" maxlength="300" value="'+esc(v.avoid||'')+'" placeholder="Шоколад с орехами"></label>'+
  '<label>Как с тобой связаться<small>Если Санте надо тайно что-то уточнить</small><input id="jContact" maxlength="80" value="'+esc(v.contact||'')+'" placeholder="@имя в Slack"></label>'+
  '<fieldset><legend>Будешь на обмене подарками?</legend>'+
-  '<label class="opt"><input type="radio" name="pr" id="jHere" required'+(m&&!m.away?' checked':'')+'><b>Да, буду в Варшаве</b><span>Вручу подарок лично</span></label>'+
-  '<label class="opt"><input type="radio" name="pr" id="jAway"'+(m&&m.away?' checked':'')+'><b>Уезжаю на праздники</b><span>Передам подарок заранее, свой заберу, когда вернусь</span></label></fieldset>'};
+  '<label class="opt"><input type="radio" name="pr" id="jHere" required'+(m&&!m.away?' checked':'')+'><b>Да, буду на встрече</b><span>Принесу подарок и тайком положу под ёлку</span></label>'+
+  '<label class="opt"><input type="radio" name="pr" id="jAway"'+(m&&m.away?' checked':'')+'><b>Уезжаю на праздники</b><span>Оставлю подарок организатору заранее, свой заберу, когда вернусь</span></label></fieldset>'};
 const loginForm=(title,sub)=>'<h2>'+title+'</h2><p class="sub">'+sub+'</p><form id="loginForm"><label>Рабочая почта<input id="lEmail" type="email" required placeholder="имя@'+esc(DOMAIN)+'" autocomplete="email"></label><label>PIN<small>4 цифры, которые ты придумал(а) при записи</small><input id="lPin" inputmode="numeric" pattern="\\d{4}" maxlength="4" required autocomplete="off"></label><div class="row"><button type="submit">Войти</button>'+(config.open?'<button type="button" class="link" data-act="tojoin">Я ещё не записан(а)</button>':'')+'</div></form>';
 let mineKey='';
 function renderMine(c,open){
@@ -145,10 +146,10 @@ function renderMine(c,open){
  if(!loaded)h='<p class="sub">Загружаем…</p>';
  else if(mine&&target){
   if(!revealed)h='<div class="center"><h2>Жеребьёвка прошла!</h2><p class="sub">Твой подопечный спрятан в коробке. Открой, когда рядом никого нет.</p><button type="button" class="giftBtn" data-act="reveal" aria-label="Открыть подарок"><svg viewBox="0 0 60 60"><use href="#gift"/></svg></button><button type="button" data-act="reveal" style="margin-top:6px">Открыть</button></div>';
-  else{const notes=[];if(target.away)notes.push(target.name+' уезжает на праздники — передай подарок организатору, его заберут после возвращения.');if(mine.away)notes.push('Ты уезжаешь — не забудь передать подарок организатору заранее.');
+  else{const notes=[];if(target.away)notes.push(target.name+' уезжает на праздники — незаметно передай подарок организатору, его заберут после возвращения.');if(mine.away)notes.push('Ты уезжаешь — не забудь заранее и незаметно передать подарок организатору.');
    h='<small style="font-weight:800;color:var(--mute)">Ты — Тайный Санта для</small><div class="target">'+esc(target.name)+'</div><div class="summary"><div><small>Хочет получить</small><p>'+esc(target.wish||'Пожеланий нет — прояви фантазию!')+'</p></div><div><small>Точно не дарить</small><p>'+esc(target.avoid||'Ограничений нет')+'</p></div><div><small>Связь — если нужно тайно уточнить размер</small><p>'+esc(target.contact||'Не указан')+'</p></div>'+notes.map(n=>'<div class="warn">'+esc(n)+'</div>').join('')+'</div><div class="row"><button type="button" class="soft" data-act="hide">Спрятать</button><span class="sub" style="margin:0;font-size:14px">Тсс! Никому не рассказывай.</span></div>'}
  }else if(mine&&c.drawn)h='<h2>Жеребьёвка прошла</h2><p class="sub">Пара для тебя не найдена — напиши организатору.</p>';
- else if(mine&&!editing)h='<div class="ok"><span class="tick"><svg><use href="#ico-check"/></svg></span><span>Ты в игре! Жеребьёвка — '+esc(c.drawDate?dFmt(c.drawDate):'скоро')+'. Подопечный появится прямо здесь.</span></div><div class="summary"><div><small>Имя</small><p>'+esc(mine.name)+'</p></div><div><small>Хочу получить</small><p>'+esc(mine.wish||'—')+'</p></div><div><small>Точно не дарить</small><p>'+esc(mine.avoid||'—')+'</p></div><div><small>На обмене</small><p>'+(mine.away?'Уезжаю — передам подарок заранее':'Буду в Варшаве')+'</p></div></div>'+(open?'<div class="row"><button type="button" class="soft" data-act="edit">Изменить</button><button type="button" class="link" data-act="leave">Выйти из игры</button></div>':'<p class="sub">Запись закрыта, анкету уже не изменить.</p>');
+ else if(mine&&!editing)h='<div class="ok"><span class="tick"><svg><use href="#ico-check"/></svg></span><span>Ты в игре! Жеребьёвка — '+esc(c.drawDate?dFmt(c.drawDate):'скоро')+'. Подопечный появится прямо здесь.</span></div><div class="summary"><div><small>Имя</small><p>'+esc(mine.name)+'</p></div><div><small>Хочу получить</small><p>'+esc(mine.wish||'—')+'</p></div><div><small>Точно не дарить</small><p>'+esc(mine.avoid||'—')+'</p></div><div><small>На обмене</small><p>'+(mine.away?'Уезжаю — оставлю подарок организатору заранее':'Буду на встрече')+'</p></div></div>'+(open?'<div class="row"><button type="button" class="soft" data-act="edit">Изменить</button><button type="button" class="link" data-act="leave">Выйти из игры</button></div>':'<p class="sub">Запись закрыта, анкету уже не изменить.</p>');
  else if(mine&&editing)h='<h2>Изменить анкету</h2><form id="editForm">'+formFields(mine)+'<div class="row"><button type="submit">Сохранить</button><button type="button" class="link" data-act="cancel">Отмена</button></div></form>';
  else if(view==='login'||!open)h=loginForm(c.drawn?'Узнать, кому даришь':'Уже в игре?',c.drawn?'Войди по рабочей почте и PIN, который придумал(а) при записи.':(open?'Войди по рабочей почте и PIN.':'Запись закрыта. Если ты записан(а) — войди, чтобы увидеть свою анкету.'));
  else h='<h2>Записаться в игру</h2><p class="sub">Пожелания увидит только твой Тайный Санта. Уже записан(а)? <button type="button" class="link" data-act="tologin" style="padding:0;min-height:0">Войти</button></p><form id="joinForm">'+
