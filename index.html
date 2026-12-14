@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Санта · Appstero</title>
+<meta name="description" content="Новогодний обмен подарками для команды Appstero в Варшаве">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='24' width='48' height='34' rx='6' fill='%23e23b4a'/%3E%3Crect x='4' y='16' width='56' height='12' rx='4' fill='%23c42a3a'/%3E%3Crect x='28' y='16' width='8' height='42' fill='%23ffc94a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbfaf7;--sky:#d6eefa;--sky2:#eef8fd;--ink:#1b2a3a;--mute:#5d6b7a;--line:#e4e8ec;--red:#e23b4a;--red2:#c42a3a;--gold:#ffc94a;--green:#2f8f6b;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,34px)}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:20px}
+button,.btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:16px;padding:14px 26px;min-height:52px;cursor:pointer;color:#fff;background:var(--red);box-shadow:0 4px 0 var(--red2);transition:transform .12s,box-shadow .12s;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--red2)}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+button.soft{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--line) inset}
+button.soft:hover{box-shadow:0 0 0 2px #c9d2da inset}
+button.link{background:none;box-shadow:none;color:var(--mute);padding:8px 4px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid #3aa0e0;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="peng" viewBox="0 0 120 150">
+      <ellipse cx="42" cy="142" rx="13" ry="6" fill="#ff9f2e"/><ellipse cx="78" cy="142" rx="13" ry="6" fill="#ff9f2e"/>
+      <ellipse cx="18" cy="92" rx="10" ry="27" fill="#24364a" transform="rotate(22 18 92)"/><ellipse cx="102" cy="92" rx="10" ry="27" fill="#24364a" transform="rotate(-22 102 92)"/>
+      <ellipse cx="60" cy="84" rx="45" ry="57" fill="#24364a"/>
+      <path d="M60 36c-20 0-32 12-32 26 0 6 2 10 5 13-3 7-5 14-5 22 0 23 14 39 32 39s32-16 32-39c0-8-2-15-5-22 3-3 5-7 5-13 0-14-12-26-32-26z" fill="#fff"/>
+      <circle cx="48" cy="58" r="5.5" fill="#1b2a3a"/><circle cx="72" cy="58" r="5.5" fill="#1b2a3a"/>
+      <circle cx="50" cy="56" r="1.8" fill="#fff"/><circle cx="74" cy="56" r="1.8" fill="#fff"/>
+      <ellipse cx="39" cy="70" rx="6.5" ry="4" fill="#ffb3c1"/><ellipse cx="81" cy="70" rx="6.5" ry="4" fill="#ffb3c1"/>
+      <path d="M52 66h16l-8 10z" fill="#ff9f2e"/>
+    </symbol>
+    <symbol id="hat" viewBox="0 0 120 150">
+      <path d="M26 40C30 14 58 2 86 10c14 4 22 16 24 30-10-10-22-14-32-12z" fill="#e23b4a"/>
+      <circle cx="110" cy="42" r="9" fill="#fff"/>
+      <rect x="20" y="32" width="72" height="16" rx="8" fill="#fff"/>
+    </symbol>
+    <symbol id="elfhat" viewBox="0 0 120 150">
+      <path d="M28 40L62 -6 94 40z" fill="#2f8f6b"/><circle cx="62" cy="-6" r="7" fill="#ffc94a"/>
+      <rect x="22" y="32" width="76" height="14" rx="7" fill="#ffc94a"/>
+    </symbol>
+    <symbol id="gift" viewBox="0 0 60 60">
+      <rect x="6" y="20" width="48" height="36" rx="5" fill="#e23b4a"/><rect x="2" y="12" width="56" height="12" rx="4" fill="#c42a3a"/>
+      <rect x="26" y="12" width="8" height="44" fill="#ffc94a"/>
+      <path d="M30 12c-8-12-20-8-14 0zM30 12c8-12 20-8 14 0z" fill="#ffc94a"/>
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 78%,var(--bg) 100%);position:relative;overflow:hidden}
+#snow{position:absolute;inset:0;pointer-events:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.logo svg{width:34px;height:34px}
+.me{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:4px 6px 4px 4px;box-shadow:0 2px 10px rgba(27,42,58,.08);font-size:14px;font-weight:700}
+.me img,.me .ini{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--gold);display:grid;place-items:center;font-weight:900}
+@media(max-width:560px){.me .em{display:none}}
+.me button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:999px;background:none;box-shadow:none;color:var(--mute)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-block:10px 30px;position:relative}
+.pill{display:inline-block;background:#fff;color:var(--red);font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;box-shadow:0 2px 10px rgba(27,42,58,.08)}
+.hero h1{font-size:clamp(44px,7.4vw,82px);margin:16px 0 14px}
+.hero h1 span{color:var(--red)}
+.lead{font-size:19px;color:#3d4c5c;max-width:30em;margin:0 0 24px}
+.ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.ctaNote{font-size:14px;color:var(--mute)}
+.scene{width:100%;height:auto;display:block}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.bob.b{animation-delay:-1.6s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+@media(max-width:860px){.heroGrid{grid-template-columns:1fr}.sceneBox{order:-1;max-width:520px;margin:0 auto;width:100%}}
+</style>
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <nav class="wrap bar">
+    <span class="logo"><svg viewBox="0 0 60 60"><use href="#gift"/></svg>Тайный Санта</span>
+    <span id="meBox"></span>
+  </nav>
+  <div class="wrap heroGrid">
+    <div>
+      <span class="pill">Команда Appstero · Варшава</span>
+      <h1>Тайный <span>Санта</span></h1>
+      <p class="lead">Запишись, расскажи, что хочешь получить, — и волшебный рандомайзер решит, кто кому дарит подарок. Кто твой Санта, узнаешь только на вручении.</p>
+      <div class="ctaRow" id="heroCta"></div>
+    </div>
+    <div class="sceneBox">
+      <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="Два пингвина в новогодних шапках обмениваются подарком на снегу, вдали Варшава">
+        <g fill="#b9dcef">
+          <path d="M0 300v-40l20-18 20 18v-30l24-22 24 22v70zM96 300v-56l18-16 18 16v56z"/>
+          <path d="M276 300V96h-2V60h-4V20h-2v40h-4v36h-2v204zM238 300v-60h12v-64h12v-40h28v40h12v64h12v60z"/>
+          <path d="M392 300v-48l22-20 22 20v-28l26-24 26 24v76zM500 300v-40l20-18 20 18v40z"/>
+        </g>
+        <path d="M0 300c90-30 180-30 280-6s200 24 280 0v106H0z" fill="#fff"/>
+        <path d="M0 330c110-20 220-10 300 6s180 10 260-8v72H0z" fill="#f2f8fc"/>
+        <g class="bob"><use href="#peng" x="110" y="168" width="150" height="188"/><use href="#hat" x="110" y="168" width="150" height="188"/>
+          <use href="#gift" x="226" y="262" width="62" height="62"/></g>
+        <g class="bob b"><use href="#peng" x="310" y="186" width="136" height="170"/>
+          <path d="M343 262q36 14 72 0l-2 14q-34 12-68 0z" fill="#2f8f6b"/><rect x="398" y="268" width="12" height="34" rx="5" fill="#2f8f6b" transform="rotate(10 404 285)"/></g>
+        <g fill="#ffc94a"><path d="M300 150l5 12 13 2-10 9 3 13-11-7-11 7 3-13-10-9 13-2z"/><circle cx="470" cy="120" r="4"/><circle cx="90" cy="130" r="3"/><circle cx="200" cy="100" r="3.5"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-6px;position:relative}
+.step{background:#fff;border-radius:24px;padding:18px 20px 20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;border:2px solid transparent;box-shadow:0 6px 24px rgba(27,42,58,.07)}
+.step svg{width:72px;height:90px}
+.step small{display:block;font-weight:800;font-size:13px;color:var(--mute)}
+.step b{display:block;font-size:19px;line-height:1.2;margin:2px 0}
+.step .when{font-weight:800;color:var(--ink)}
+.step .hint{font-size:14px;color:var(--mute)}
+.step.now{border-color:var(--red)}
+.step.now small{color:var(--red)}
+.step.done{opacity:.7}
+.step.done small{color:var(--green)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="wrap" aria-label="Как проходит игра">
+  <div class="steps" id="steps"></div>
+</section>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start;padding-block:28px 40px}
+.card{background:var(--card);border-radius:28px;padding:clamp(22px,3.4vw,34px);box-shadow:0 6px 24px rgba(27,42,58,.07)}
+.sub{color:var(--mute);margin:8px 0 0}
+form{display:grid;gap:18px;margin-top:22px}
+label{display:grid;gap:6px;font-weight:800;font-size:16px}
+label small{font-weight:600;color:var(--mute);font-size:14px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:#f6f8fa;border:2px solid #f6f8fa;border-radius:14px;padding:13px 15px;width:100%;transition:border-color .15s,background .15s}
+input:focus,textarea:focus{background:#fff;border-color:#9fd2f0;outline:none}
+textarea{min-height:100px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#9aa6b2}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+legend{font-weight:800;font-size:16px;margin-bottom:8px;padding:0}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;font-weight:600;font-size:15px;color:var(--mute);background:#f6f8fa;border:2px solid #f6f8fa;border-radius:18px;padding:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt b{color:var(--ink);font-size:16px}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red);grid-row:span 2}
+.opt:has(input:checked){background:#fff4f5;border-color:var(--red)}
+.agree{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.agree input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.ok{display:flex;gap:14px;align-items:center;background:#eaf6f0;color:#1d6b4e;border-radius:18px;padding:14px 16px;font-weight:800}
+.ok .tick{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex:none}
+.ok .tick svg{width:20px;height:20px}
+.summary{display:grid;gap:14px;margin:20px 0}
+.summary small{display:block;font-weight:800;font-size:13px;color:var(--mute)}
+.summary p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.center{text-align:center}
+.center svg.big{width:140px;height:175px;display:block;margin:0 auto 8px}
+.giftBtn{background:none;box-shadow:none;padding:0;display:block;margin:10px auto 0;min-height:0}
+.giftBtn:hover{box-shadow:none}
+.giftBtn svg{width:180px;height:180px;animation:wiggle 2.4s infinite}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.target{font-size:clamp(38px,6vw,56px);font-weight:900;color:var(--red);line-height:1.05;margin:6px 0 4px;overflow-wrap:anywhere}
+.warn{background:#fff6dd;border-radius:14px;padding:12px 14px;font-weight:700;font-size:15px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+@media(max-width:520px){fieldset{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+  <section class="card" id="mine" aria-live="polite"></section>
+
+  <style>
+  .count{display:flex;align-items:baseline;gap:10px}
+  .count b{font-size:56px;font-weight:900;line-height:1;color:var(--red)}
+  .ppl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#f6f8fa;border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:15px}
+  .chip .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--ink);flex:none;object-fit:cover}
+  .chip em{font-style:normal;font-size:12px;font-weight:800;color:#2a7fb8;background:#e3f2fb;border-radius:999px;padding:1px 8px}
+  .chip .x{min-height:26px;padding:0 4px;background:none;box-shadow:none;color:var(--mute);font-size:18px}
+  .empty{color:var(--mute);background:#f6f8fa;border-radius:18px;padding:18px;text-align:center;width:100%}
+  .rules{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;counter-reset:r}
+  .rules li{counter-increment:r;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;font-size:16px}
+  .rules li::before{content:counter(r);width:32px;height:32px;border-radius:50%;background:#f6f8fa;display:grid;place-items:center;font-weight:900;font-size:15px}
+  .rules li:first-child::before{background:var(--red);color:#fff}
+  </style>
+  <aside style="display:grid;gap:22px">
+    <section class="card">
+      <div class="count"><b id="pCount">0</b><span id="pWord" style="font-weight:800">участников</span></div>
+      <div class="ppl" id="ppl"></div>
+    </section>
+    <section class="card" id="rules">
+      <h2 style="font-size:26px">Правила</h2>
+      <ol class="rules" id="rulesList"></ol>
+    </section>
+  </aside>
+</main>
+
+<style>
+.org{background:#fff;border-top:4px solid var(--gold);padding-block:36px 48px}
+.orgGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:20px}
+.orgGrid .card{background:var(--bg);box-shadow:none}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.orgGrid,.r3,.r2{grid-template-columns:1fr}}
+</style>
+<section class="org" id="orgSec" hidden>
+  <div class="wrap">
+    <span class="pill" style="color:#9a6b00;background:#fff6dd">Для организатора</span>
+    <h2 style="margin-top:12px">Пульт организатора</h2>
+    <form class="card" id="admLogin" style="max-width:420px;margin-top:20px;background:var(--bg);box-shadow:none">
+      <label>Пароль организатора<input type="password" id="admPass" autocomplete="current-password" required></label>
+      <button type="submit">Войти</button>
+    </form>
+    <div class="orgGrid" id="admPanel" hidden>
+      <form class="card" id="cfgForm" style="margin:0">
+        <h3 style="font-size:22px">Даты и детали</h3>
+        <div class="r3">
+          <label>Запись до <small>включительно</small><input type="date" id="cDeadline" required></label>
+          <label>Жеребьёвка<small>день</small><input type="date" id="cDraw"></label>
+          <label>Обмен подарками<small>пусто — «объявим»</small><input type="date" id="cEvent"></label>
+        </div>
+        <div class="r3">
+          <label>Время обмена<input id="cTime" maxlength="20" placeholder="18:00"></label>
+          <label>Бюджет<input id="cBudget" maxlength="30" placeholder="до 100 zł"></label>
+          <label>Место<input id="cPlace" maxlength="60" placeholder="Офис"></label>
+        </div>
+        <label>Правила <small>каждое с новой строки</small><textarea id="cRules" style="min-height:200px"></textarea></label>
+        <div class="row"><button type="submit">Сохранить</button><button type="button" class="soft" id="cDefault">Стандартные правила</button></div>
+      </form>
+      <div class="card">
+        <h3 style="font-size:22px">Жеребьёвка</h3>
+        <p class="sub" id="drawInfo"></p>
+        <div class="row" style="margin-top:16px"><button type="button" id="drawBtn">Провести жеребьёвку</button><button type="button" class="soft" id="resetBtn" hidden>Сбросить</button></div>
+        <p class="sub" style="font-size:14px;margin-top:16px">Пары считает сама база, их не видит никто, даже ты. Каждый увидит своего подопечного, когда зайдёт на сайт.</p><h3 style="font-size:18px;margin-top:22px">Участники</h3><div id="admList" class="ppl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{text-align:center;padding:36px 20px 70px;color:var(--mute);font-weight:700}
+footer svg{width:90px;height:112px;display:block;margin:0 auto 6px}
+.sound{position:fixed;right:18px;bottom:18px;width:52px;height:52px;padding:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(27,42,58,.18);z-index:60}
+.sound:hover,.sound:active{box-shadow:0 4px 18px rgba(27,42,58,.25);transform:none}
+.sound svg{width:24px;height:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:#fff;padding:13px 22px;border-radius:16px;font-weight:800;font-size:15px;z-index:80;transition:transform .3s;max-width:calc(100% - 100px);text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.conf{position:fixed;width:9px;height:13px;border-radius:2px;z-index:70;pointer-events:none;animation:fall 2.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+.modal{position:fixed;inset:0;background:rgba(27,42,58,.45);display:grid;place-items:center;z-index:90;padding:20px}
+.modal .card{max-width:420px;width:100%}
+</style>
+<footer>
+  <svg viewBox="0 0 120 150" aria-hidden="true"><use href="#peng"/><use href="#hat"/></svg>
+  С наступающим! Wesołych Świąt!
+</footer>
+<button class="sound" id="soundBtn" type="button" aria-label="Выключить музыку"></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden><div class="card"><h3 id="mTitle" style="font-size:24px;margin-bottom:8px"></h3><p id="mText" class="sub" style="margin-bottom:20px"></p><div class="row"><button type="button" id="mOk">Да</button><button type="button" class="soft" id="mNo">Отмена</button></div></div></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
